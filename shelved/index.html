@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none';" />
-  <title>Shelved.exe — cluangrath.cl</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://static.dotgg.gg https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none';" />
+  <title>Shelved.exe - cluangrath.cl</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
-      /* cluangrath.cl desktop shell — muted teal so colorful artwork pops */
+      /* cluangrath.cl desktop shell - muted teal so colorful artwork pops */
       --desktop: #216269;
       --desktop-dot: rgba(255, 255, 255, 0.08);
       --chrome: #e7e3d8;
@@ -168,7 +168,7 @@
     }
     .desktop-chip:hover { background: rgba(0, 0, 0, 0.34); }
 
-    /* SINGLE OS Window Frame — zero nested titlebars inside */
+    /* SINGLE OS Window Frame - zero nested titlebars inside */
     .window {
       width: min(1180px, 100%);
       background: var(--chrome);
@@ -1226,7 +1226,7 @@
       <div class="titlebar">
         <div class="titlebar-left">
           <i data-lucide="library" style="width:14px;height:14px"></i>
-          <span id="win-title-text">Shelved.exe — My room</span>
+          <span id="win-title-text">Shelved.exe - My room</span>
         </div>
         <div class="win-controls" aria-hidden="true">
           <span class="win-btn">_</span>
@@ -1243,12 +1243,8 @@
           <button class="win-tab" data-page="Decks" type="button">
             <i data-lucide="layers" style="width:14px;height:14px"></i>Decks
           </button>
-          <button class="win-tab" data-page="Staples" type="button">
-            <i data-lucide="repeat-2" style="width:14px;height:14px"></i>Shared staples
-          </button>
         </div>
         <div class="nav-actions">
-          <span class="desktop-chip" style="background:var(--surface-subtle);color:var(--muted)" aria-label="Read-only mode">Read-only</span>
         </div>
       </div>
 
@@ -1256,7 +1252,7 @@
         <section class="hero">
           <div>
             <h1 class="hero-title" id="hero-title">My room</h1>
-            <p class="hero-sub" id="hero-sub">Personal manga, CD &amp; card collection — read-only showcase.</p>
+            <p class="hero-sub" id="hero-sub" hidden></p>
           </div>
           <div class="metrics" id="hero-metrics"></div>
         </section>
@@ -1300,14 +1296,13 @@
 
         <!-- SHARED STAPLES VIEW -->
         <div id="page-staples" hidden>
-          <p class="hero-sub" style="margin-top:14px">Cards appearing in 2 or more of the 10 decks.</p>
+          <p class="hero-sub" style="margin-top:14px"></p>
           <div class="staple-grid" id="staples-root"></div>
         </div>
       </main>
 
       <div class="status-bar">
-        <span id="status-left">10 decks loaded · 510 deck slots · 143 unique card codes</span>
-        <span>Read-only · Covers via publishers &amp; MangaDex (non-commercial)</span>
+        <span id="status-left"></span><span></span>
       </div>
     </div>
   </div>
@@ -1332,16 +1327,13 @@
   <script src="covers.js"></script>
   <script>
     const REAL_DECKS = [
-      { id: 'bbc', name: 'BBC', leader: 'ST38-001', leaderHint: 'Mr. 0 (Crocodile)', lines: '1xST38-001\n1xOP16-056\n4xEB01-027\n2xOP18-050\n4xST33-004\n2xOP18-046\n3xOP05-082\n4xOP14-087\n4xOP17-095\n4xOP14-091\n3xOP14-086\n4xST38-008\n3xOP14-120\n4xOP18-059\n4xOP14-096\n4xOP14-099' },
-      { id: 'buggy', name: 'Buggy', leader: 'OP09-042', leaderHint: 'Buggy', lines: '1xOP09-042\n4xOP09-056\n4xOP17-050\n4xOP18-047\n4xOP18-051\n1xOP17-054\n4xOP16-056\n4xST25-002\n2xST25-005\n4xOP09-048\n4xST25-003\n4xEB05-021\n2xOP09-051\n4xOP18-059\n4xOP09-057\n1xOP16-058' },
-      { id: 'gluffy', name: 'GLuffy', leader: 'OP18-022', leaderHint: 'Green Luffy', lines: '1xOP18-022\n4xEB02-017\n4xOP18-036\n4xST12-003\n4xOP13-037\n4xOP14-026\n4xOP18-031\n4xOP18-027\n4xOP18-118\n4xOP17-038\n2xOP12-037\n3xOP16-039\n4xOP18-038\n4xOP18-039\n1xOP07-036' },
-      { id: 'gy-robin', name: 'GY Robin', leader: 'EB05-010', leaderHint: 'Nico Robin', lines: '1xEB05-010\n1xOP18-031\n4xEB05-016\n1xOP13-031\n3xOP17-022\n2xEB05-050\n4xOP09-106\n4xOP13-113\n2xEB05-057\n4xOP17-109\n4xEB05-052\n4xOP12-112\n2xEB04-058\n4xEB05-055\n3xOP14-108\n4xOP17-114\n4xOP14-118' },
-      { id: 'gunko', name: 'Gunko', leader: 'OP18-060', leaderHint: 'Saint Gunko', lines: '1xOP18-060\n4xOP18-064\n3xOP18-065\n4xOP18-084\n3xOP18-085\n3xOP17-095\n1xOP13-089\n4xOP18-083\n1xOP13-091\n3xOP18-088\n4xOP18-119\n4xOP18-093\n4xOP15-078\n4xOP18-095\n4xOP18-096\n4xOP18-097' },
-      { id: 'imu', name: 'Imu', leader: 'OP13-079', leaderHint: 'Imu', lines: '1xOP13-079\n4xOP18-084\n4xOP13-083\n4xOP13-089\n4xOP18-083\n4xOP13-080\n4xOP13-091\n4xOP18-088\n4xOP13-084\n3xOP18-093\n4xOP13-082\n4xOP13-096\n2xOP13-098\n4xOP18-096\n1xOP13-099' },
-      { id: 'karoo', name: 'Karoo', leader: 'OP18-001', leaderHint: 'Karoo', lines: '1xOP18-001\n4xOP13-012\n2xOP18-002\n2xST37-005\n4xOP18-011\n4xOP18-004\n4xOP18-010\n2xST37-004\n4xEB02-001\n3xOP18-008\n3xOP18-013\n4xST37-007\n4xST37-009\n4xST37-014\n4xEB03-024\n2xST37-012' },
-      { id: 'lace', name: 'LAce', leader: 'ST30-001', leaderHint: 'Ace', lines: '1xST30-001\n1xEB04-002\n4xOP01-016\n4xOP12-015\n4xST21-014\n4xST31-001\n4xEB02-017\n2xPRB02-005\n2xST30-012\n1xOP15-032\n4xOP04-016\n3xOP17-017\n2xOP06-018\n2xOP01-055\n2xOP12-037\n2xOP13-040\n1xOP14-037\n4xOP18-038\n4xST31-005' },
-      { id: 'marco', name: 'Marco', leader: 'OP08-002', leaderHint: 'Marco', lines: '1xOP08-002\n4xST37-007\n4xOP16-054\n4xOP16-055\n2xOP17-045\n2xOP18-051\n4xOP18-053\n4xOP18-054\n4xST12-014\n4xST12-010\n4xOP06-119\n4xOP18-046\n3xOP18-059\n4xST12-017\n3xOP16-021' },
-      { id: 'r-law', name: 'R Law', leader: 'OP14-001', leaderHint: 'Red Law', lines: '1xOP14-001\n4xOP13-007\n1xOP14-010\n4xOP14-013\n4xOP15-009\n4xOP14-004\n3xOP14-011\n4xOP14-002\n4xOP17-016\n4xPRB02-003\n4xEB05-001\n3xOP14-007\n2xEB04-007\n2xOP14-009\n3xOP17-005\n4xOP14-019' },
+      {
+        id: 'rg-luffy',
+        name: 'RG Luffy',
+        leader: 'OP13-001',
+        leaderHint: 'Monkey.D.Luffy',
+        lines: '1xOP13-001\n4xOP01-016\n4xEB04-007\n4xST31-005\n4xEB02-017\n4xOP18-026\n4xOP18-031\n4xOP14-031\n4xOP13-027\n4xOP18-034\n1xOP15-032\n4xOP18-118\n4xOP05-038\n4xOP08-036\n1xOP12-037'
+      }
     ];
 
     const DEMO_ITEMS = [
@@ -1444,20 +1436,11 @@
       { id: 'cd-takanaka-jj', kind: 'CDs', title: 'JOLLY JIVE', artist: 'Masayoshi Takanaka', edition: 'CD' },
       { id: 'cd-takanaka-rg', kind: 'CDs', title: 'THE RAINBOW GOBLINS', artist: 'Masayoshi Takanaka', edition: 'CD' },
 
-      // Your 10 real deck leaders
-      { id: 'o1', kind: 'Cards', title: 'Mr. 0 (Crocodile)', code: 'ST38-001', play: 1, collect: 0 },
-      { id: 'o2', kind: 'Cards', title: 'Buggy', code: 'OP09-042', play: 1, collect: 0 },
-      { id: 'o3', kind: 'Cards', title: 'Green Luffy', code: 'OP18-022', play: 1, collect: 0 },
-      { id: 'o4', kind: 'Cards', title: 'Nico Robin', code: 'EB05-010', play: 1, collect: 0 },
-      { id: 'o5', kind: 'Cards', title: 'Saint Gunko', code: 'OP18-060', play: 1, collect: 0 },
-      { id: 'o6', kind: 'Cards', title: 'Imu', code: 'OP13-079', play: 1, collect: 0 },
-      { id: 'o7', kind: 'Cards', title: 'Karoo', code: 'OP18-001', play: 1, collect: 0 },
-      { id: 'o8', kind: 'Cards', title: 'Ace', code: 'ST30-001', play: 1, collect: 0 },
-      { id: 'o9', kind: 'Cards', title: 'Marco', code: 'OP08-002', play: 1, collect: 0 },
-      { id: 'o10', kind: 'Cards', title: 'Red Law', code: 'OP14-001', play: 1, collect: 0 },
+      // Current deck leader
+      { id: 'o1', kind: 'Cards', title: 'Monkey.D.Luffy', code: 'OP13-001', play: 1, collect: 0 },
     ];
 
-    const STORE_KEY = 'shelved-blended-real-v17';
+    const STORE_KEY = 'shelved-blended-real-v18';
     const THEME_KEY = 'shelved-blended-theme';
 
     const state = {
@@ -1467,7 +1450,7 @@
       category: 'All',
       query: '',
       layout: 'covers',
-      selectedDeckId: 'bbc',
+      selectedDeckId: 'rg-luffy',
       theme: loadTheme(),
       toastTimer: null,
     };
@@ -1481,9 +1464,28 @@
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    const DECK_ART = {
+      'OP13-001': 'https://static.dotgg.gg/onepiece/card/OP13-001_p1.webp',
+      'OP01-016': 'https://static.dotgg.gg/onepiece/card/OP01-016_p5.webp',
+      'EB04-007': 'https://static.dotgg.gg/onepiece/card/EB04-007_p1.webp',
+      'ST31-005': 'https://static.dotgg.gg/onepiece/card/ST31-005.webp',
+      'EB02-017': 'https://static.dotgg.gg/onepiece/card/EB02-017_p1.webp',
+      'OP18-026': 'https://static.dotgg.gg/onepiece/card/OP18-026.webp',
+      'OP18-031': 'https://static.dotgg.gg/onepiece/card/OP18-031.webp',
+      'OP14-031': 'https://static.dotgg.gg/onepiece/card/OP14-031_p1.webp',
+      'OP13-027': 'https://static.dotgg.gg/onepiece/card/OP13-027_p1.webp',
+      'OP18-034': 'https://static.dotgg.gg/onepiece/card/OP18-034.webp',
+      'OP15-032': 'https://static.dotgg.gg/onepiece/card/OP15-032_p1.webp',
+      'OP18-118': 'https://static.dotgg.gg/onepiece/card/OP18-118_p1.webp',
+      'OP05-038': 'https://static.dotgg.gg/onepiece/card/OP05-038.webp',
+      'OP08-036': 'https://static.dotgg.gg/onepiece/card/OP08-036_p1.webp',
+      'OP12-037': 'https://static.dotgg.gg/onepiece/card/OP12-037_p1.webp',
+    };
+
     function cardUrl(code) {
       if (!code || !/^[A-Z0-9]+-\d{3}$/i.test(code)) return '';
       const up = code.toUpperCase();
+      if (DECK_ART[up]) return DECK_ART[up];
       return 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/' + up.split('-')[0] + '/' + up + '_EN.webp';
     }
 
@@ -1565,16 +1567,11 @@
       const leaderCount = state.items.filter(i => i.kind === 'Cards').length;
 
       const titleMap = { Room: 'My room', Decks: 'Current decks', Staples: 'Shared staples' };
-      const exeMap = { Room: 'Shelved.exe — My room', Decks: 'Shelved.exe — Decks (10)', Staples: 'Shelved.exe — Shared staples' };
+      const exeMap = { Room: 'Shelved.exe - My room', Decks: 'Shelved.exe - Decks', Staples: 'Shelved.exe - Shared staples' };
       document.getElementById('hero-title').textContent = titleMap[state.page];
       document.getElementById('win-title-text').textContent = exeMap[state.page];
 
-      const subMap = {
-        Room: 'One cluangrath.cl window outside, warm oak shelves and cover artwork inside.',
-        Decks: 'All 10 uploaded .deck lists loaded verbatim—click any leader card to inspect.',
-        Staples: 'Cards used in 2 or more of your 10 decks so you know which playsets overlap.',
-      };
-      document.getElementById('hero-sub').textContent = subMap[state.page];
+      const subEl = document.getElementById('hero-sub'); subEl.textContent = ''; subEl.hidden = true;
 
       const metrics = document.getElementById('hero-metrics');
       if (state.page === 'Room') {
@@ -1585,12 +1582,11 @@
           '<div class="metric"><span class="metric-val tabular">' + state.decks.length + '</span><span class="metric-label">Decks</span></div>';
       } else {
         metrics.innerHTML =
-          '<div class="metric"><span class="metric-val tabular">' + state.decks.length + '</span><span class="metric-label">Decks (51 ea.)</span></div>' +
-          '<div class="metric"><span class="metric-val tabular">' + overlap.size + '</span><span class="metric-label">Unique cards</span></div>' +
-          '<div class="metric"><span class="metric-val tabular">' + sharedCount + '</span><span class="metric-label">Shared staples</span></div>';
+          '<div class="metric"><span class="metric-val tabular">' + state.decks.length + '</span><span class="metric-label">Deck</span></div>' +
+          '<div class="metric"><span class="metric-val tabular">' + overlap.size + '</span><span class="metric-label">Unique cards</span></div>';
       }
-      document.getElementById('status-left').textContent =
-        state.decks.length + ' decks · 510 deck slots · ' + overlap.size + ' unique cards · ' + sharedCount + ' overlapping staples';
+      const statusBar = document.querySelector('.status-bar');
+      if (statusBar) statusBar.hidden = true;
     }
 
     function captionFor(i) {
@@ -1697,7 +1693,7 @@
         tiers.map(tier =>
           '<div class="shelf-tier">' + tier.map(b =>
             '<button type="button" class="spine" data-edit="' + esc(b.item.id) + '" data-vol="' + esc(b.vol !== '★' ? b.vol : '') + '" ' +
-            'title="' + esc(b.item.title) + (b.vol !== '★' ? ' — Vol. ' + b.vol : ' (Art / Special Book)') + '" ' +
+            'title="' + esc(b.item.title) + (b.vol !== '★' ? ' - Vol. ' + b.vol : ' (Art / Special Book)') + '" ' +
             'style="--sp-bg:' + b.st.bg + ';--sp-ink:' + b.st.ink + ';height:' + b.st.h + 'px;width:' + b.st.w + 'px">' +
             '<span class="spine-title">' + esc(b.label) + '</span>' +
             '<span class="spine-vol">' + esc(b.vol) + '</span>' +
@@ -1765,7 +1761,7 @@
       }
 
       root.innerHTML = sections.map(s => {
-        const title = s.kind === 'Cards' ? 'One Piece leaders & cards' : s.kind;
+        const title = s.kind === 'Cards' ? 'One Piece cards' : s.kind;
         const unit = s.kind === 'Manga'
           ? s.rows.length + ' titles · ' + s.rows.reduce((sum, i) => sum + (i.volumes || []).length, 0) + ' vol.'
           : s.rows.length + (s.kind === 'CDs' ? ' CDs' : ' cards');
@@ -1773,7 +1769,7 @@
           ? '<button class="btn-quiet" type="button" data-jump="' + s.kind + '">View all <i data-lucide="chevron-right" style="width:14px;height:14px"></i></button>'
           : '';
         const extra = s.kind === 'Cards'
-          ? '<button class="btn-quiet" type="button" data-go-decks="1">Open 10 decks <i data-lucide="chevron-right" style="width:14px;height:14px"></i></button>'
+          ? '<button class="btn-quiet" type="button" data-go-decks="1">Open deck <i data-lucide="chevron-right" style="width:14px;height:14px"></i></button>'
           : '';
 
         if (state.layout === 'spines' && s.kind === 'Manga') {
@@ -2018,7 +2014,7 @@
               '</button>' +
             '</div>'
         ) +
-        '<div class="inspect-note">Cataloged by publisher, language, format &amp; ISBN-13 (0 runtime API calls). Missing volumes display a clean standardized card until an exact edition ISBN is added.</div>';
+        '';
 
       openModal(item.title.replace(/\s+/g, '_').slice(0, 22) + '.series', bodyHtml);
       const modalBody = document.getElementById('modal-body');
@@ -2081,7 +2077,7 @@
         : '';
 
       const titleBadge = item.kind === 'Manga'
-        ? (vol !== null ? item.title + ' — Vol. ' + vol : item.title)
+        ? (vol !== null ? item.title + ' - Vol. ' + vol : item.title)
         : item.title;
 
       openModal(item.kind === 'Cards' ? (item.code || 'Card') + '.card' : (vol !== null ? 'Vol_' + vol + '.book' : 'Detail.txt'),
@@ -2100,14 +2096,14 @@
                 ? '<div class="inspect-kv-row"><span class="inspect-kv-label">Owned</span><span class="tabular">' + esc(vols.length ? 'Vol. ' + formatRanges(vols) : '1 copy') + '</span></div>' +
                   '<div class="inspect-kv-row"><span class="inspect-kv-label">Progress</span><span class="tabular">' + esc(item.read ? 'Read ' + item.read : 'Not logged') + '</span></div>'
                 : item.kind === 'CDs'
-                  ? '<div class="inspect-kv-row"><span class="inspect-kv-label">Artist</span><span>' + esc(item.artist || '—') + '</span></div>' +
+                  ? '<div class="inspect-kv-row"><span class="inspect-kv-label">Artist</span><span>' + esc(item.artist || '-') + '</span></div>' +
                     '<div class="inspect-kv-row"><span class="inspect-kv-label">Edition</span><span>' + esc(item.edition || 'Standard') + '</span></div>'
-                  : '<div class="inspect-kv-row"><span class="inspect-kv-label">Code</span><span class="mono">' + esc(item.code || '—') + '</span></div>' +
+                  : '<div class="inspect-kv-row"><span class="inspect-kv-label">Code</span><span class="mono">' + esc(item.code || '-') + '</span></div>' +
                     '<div class="inspect-kv-row"><span class="inspect-kv-label">Copies</span><span class="tabular">' + (item.play || 0) + ' play · ' + (item.collect || 0) + ' binder</span></div>'
               ) +
             '</div>' +
             navBtns +
-            (item.kind === 'Manga' ? '<div class="inspect-note">Read-only showcase · Local cover art · Spine preview matches shelf edition.</div>' : '') +
+            
             '<div class="modal-actions" style="margin-top:14px">' +
               '' +
               '<button type="button" class="btn-primary" id="inspect-done-btn">Done</button>' +
